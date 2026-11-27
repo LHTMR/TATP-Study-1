@@ -859,7 +859,6 @@ def test_every_instruction_fits_its_region(app, participant, experimenter):
     )
     values = _Filled(
         anchors=" / ".join(a["label"] for a in longest_anchors),
-        explanation=max(config.say["proportionality"].values(), key=len),
         region=max(terms["regions"].values(), key=len),
         path=max(terms["mapping_paths"].values(), key=len),
         value=", ".join(terms["stage1"].values()),

@@ -601,32 +601,20 @@ def _show_training(widget, config, scale, accepting=True):
 
 
 def test_every_trained_scale_has_its_sentence_in_both_languages(configs):
-    """The scales the spec names, and no others: relaxation and alertness have none. The
-    proportionality sentence is the experimenter's, for the same scales."""
+    """The scales the spec names, and no others: relaxation and alertness have none."""
     for config in configs.values():
         assert set(config.participant_text["training"]) == set(TRAINED_SCALES)
-        assert set(config.experimenter_text["say"]["proportionality"]) == set(TRAINED_SCALES)
 
 
-def test_proportionality_is_not_on_the_participant_screen(configs):
-    """S's lab-run list (5 Oct 2026): "a mark twice as far" is said by the experimenter."""
+def test_no_proportionality_sentence_is_said_or_shown(configs):
+    """S, 27 Nov 2026 (LOG N7.F19l): "a mark twice as far" is no longer said by the
+    experimenter, nor shown to the participant -- a deviation from SPEC.md 10.6."""
     for config in configs.values():
-        participant = yaml.safe_dump(config.participant_text, allow_unicode=True, width=10**6)
-        for scale in TRAINED_SCALES:
-            explanation = config.experimenter_text["say"]["proportionality"][scale]
-            assert explanation not in participant
-
-
-def test_an_explanation_for_a_scale_that_is_not_trained_is_refused(tmp_path):
-    shutil.copytree(cfg.CONFIG_DIR, tmp_path / "config")
-    for language in ("sv", "en"):
-        path = tmp_path / "config" / "text" / f"experimenter_{language}.yaml"
-        text = yaml.safe_load(path.read_text(encoding="utf-8"))
-        proportionality = text["say"]["proportionality"]
-        proportionality["relaxation"] = proportionality["pain"]
-        path.write_text(yaml.safe_dump(text, allow_unicode=True), encoding="utf-8")
-    with pytest.raises(cfg.ConfigError, match="say.proportionality"):
-        cfg.load("en", "en", config_dir=tmp_path / "config")
+        assert "proportionality" not in config.experimenter_text["say"]
+        assert "{explanation}" not in config.experimenter_text["instructions"]["vas_training"]
+        every_text = yaml.safe_dump([config.participant_text, config.experimenter_text],
+                                    allow_unicode=True, width=10**6)
+        assert "twice as far" not in every_text and "dubbelt så långt" not in every_text
 
 
 def test_a_training_key_that_is_not_a_scale_is_refused(tmp_path):

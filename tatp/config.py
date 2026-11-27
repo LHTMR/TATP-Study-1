@@ -495,14 +495,6 @@ def load(
         strays = sorted(set(text["training"]) - set(text["vas"]))
         if strays:
             raise ConfigError(f"{name}: training keys {strays} are not scales under `vas`")
-        # The experimenter explains proportionality for exactly the scales that are trained.
-        explained = TEXT_FILES[("experimenter", lang)]
-        proportionality = loaded[explained]["say"]["proportionality"]
-        if set(proportionality) != set(text["training"]):
-            raise ConfigError(
-                f"{explained}: say.proportionality keys {sorted(proportionality)} are not the "
-                f"trained scales {sorted(text['training'])}"
-            )
 
     # A VAS hold is redrawn every tick; at zero the timer would spin the event loop flat out.
     # The schema's minimums are inclusive, so this one is checked here.

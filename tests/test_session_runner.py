@@ -437,8 +437,9 @@ def test_the_first_pain_measure_is_introduced_once(finished):
     config = finished.session.config
     first = cfg.instruction(config, "ready_long_first")
     assert finished.shown_instructions.count(first) >= 1
+    # The first VAS training's instruction, found by the line only it says (LOG N7.F19l).
     training = next(i for i, t in enumerate(finished.shown_instructions)
-                    if config.say["proportionality"]["pain"] in t)
+                    if config.say["training_scale"] in t)
     assert finished.shown_instructions.index(first) < training
     later = finished.shown_instructions[training:]
     assert first not in later, "the later long protocols have the ordinary ready line"

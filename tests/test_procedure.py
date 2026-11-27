@@ -152,8 +152,9 @@ class Trains(Procedure):
 
 def test_the_training_gives_what_to_say_in_the_participants_language(rig, loaded):
     """The experimenter cannot see the participant's screen, so the instruction gives the
-    labels, left to right, and the proportionality sentence -- both to be said to the
-    participant, so in their language (Swedish here) inside the experimenter's (English)."""
+    labels, left to right, and the scale's opening line -- both to be said to the
+    participant, so in their language (Swedish here) inside the experimenter's (English).
+    There is no proportionality sentence since LOG N7.F19l."""
     procedure = Trains(rig)
     procedure.start()
     rig.participant.message_confirmed.emit()  # the practice introduction
@@ -161,9 +162,9 @@ def test_the_training_gives_what_to_say_in_the_participants_language(rig, loaded
     anchors = [a["label"] for a in sorted(loaded.participant_text["vas"]["pain"]["anchors"],
                                           key=lambda a: a["pct"])]
     assert " / ".join(anchors) in shown
-    assert loaded.say["proportionality"]["pain"] in shown
-    swedish = cfg.load("sv", "sv").experimenter_text["say"]["proportionality"]["pain"]
-    assert loaded.say["proportionality"]["pain"] == swedish
+    assert loaded.say["training_scale"] in shown
+    swedish = cfg.load("sv", "sv").experimenter_text["say"]["training_scale"]
+    assert loaded.say["training_scale"] == swedish
     assert shown.startswith(loaded.experimenter_text["instructions"]["vas_training"][:10])
     procedure.cancel()
 

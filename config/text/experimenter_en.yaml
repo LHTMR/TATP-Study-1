@@ -218,14 +218,14 @@ instructions:
   mapping_ready: 'Path {index} of {count} ({path}). Start outside the area. Press {controls[proceed]} to start the tick.'
   await_participant: Waiting for the participant's response.
   response_received: Response received.
-  # DRAFT (LOG N7.F11b5): written by the build, not ethics-sourced. The VAS proportionality
-  # training (SPEC.md 10.6), before a scale's first rating; the same in every condition. The
+  # DRAFT (LOG N7.F11b5, N7.F19l): written by the build, not ethics-sourced. The VAS training
+  # (SPEC.md 10.6), before a scale's first rating; the same in every condition. The
   # experimenter cannot see the participant's screen, so the labels are given here:
-  # {anchors} are the participant text's anchors for the scale, left to right, and
-  # {explanation} is `say.proportionality`, both in the PARTICIPANT's language.
+  # {anchors} are the participant text's anchors for the scale, left to right, in the
+  # PARTICIPANT's language. No proportionality sentence since N7.F19l.
   vas_training: >-
     Rating-scale training. Tell the participant: "{say[training_scale]}" Read the labels from
-    left to right: {anchors}. Then say: "{explanation}" Then press {controls[proceed]}.
+    left to right: {anchors}. Then press {controls[proceed]}.
   # DRAFT (LOG N7.F7a): written by the build, not ethics-sourced. After that Next step, while
   # the participant makes the practice rating. Never shows where they put the marker.
   vas_training_wait: >-
@@ -413,17 +413,6 @@ say:
   # DRAFT (LOG N7.F11c10): written by the build, not ethics-sourced. At the intervention's end,
   # the same in every condition.
   intervention_end: The touch has finished. We will now repeat the skin tests from the start of the visit.
-  # DRAFT (LOG N7.F7a): written by the build, not ethics-sourced. What the experimenter says
-  # about proportionality in the VAS training (SPEC.md 10.6), shown inside
-  # `instructions.vas_training` as {explanation}. It was on the participant's screen until S's
-  # lab-run list (5 Oct 2026); it is the participant text's old sentence, and Bilaga 1's "a
-  # mark twice as far along the line indicates it is twice as painful" / "twice as
-  # pleasant/intense". One key per trained scale, the same scales as the participant text's
-  # `training`.
-  proportionality:
-    pain: A mark twice as far along the line means it was twice as painful.
-    intensity: A mark twice as far along the line means the touch felt twice as intense.
-    pleasantness: A mark twice as far along the line means the touch felt twice as pleasant.
 
 # The keyboard keys for the routine controls, shown on their buttons (review of N7.F16). Key
 # names as Qt reads them; never a key the remote sends.

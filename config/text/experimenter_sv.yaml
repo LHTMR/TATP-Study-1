@@ -222,15 +222,14 @@ instructions:
   mapping_ready: 'Bana {index} av {count} ({path}). Börja utanför området. Tryck på {controls[proceed]} för att starta taktsignalen.'
   await_participant: Väntar på deltagarens svar.
   response_received: Svar mottaget.
-  # DRAFT (LOG N7.F11b5): written by the build, not ethics-sourced. Övningen i proportionalitet
-  # på VAS (SPEC.md 10.6), före en skalas första skattning; densamma i alla betingelser.
+  # DRAFT (LOG N7.F11b5, N7.F19l): written by the build, not ethics-sourced. Övningen på VAS
+  # (SPEC.md 10.6), före en skalas första skattning; densamma i alla betingelser.
   # Försöksledaren ser inte deltagarens skärm, så etiketterna står här: {anchors} är
-  # deltagartextens etiketter för skalan, från vänster till höger, och {explanation} är
-  # `say.proportionality`, båda på DELTAGARENS språk.
+  # deltagartextens etiketter för skalan, från vänster till höger, på DELTAGARENS språk.
+  # Ingen mening om proportionalitet sedan N7.F19l.
   vas_training: >-
     Övning på skattningsskalan. Säg till deltagaren: "{say[training_scale]}" Läs etiketterna
-    från vänster till höger: {anchors}. Säg därefter: "{explanation}" Tryck sedan på
-    {controls[proceed]}.
+    från vänster till höger: {anchors}. Tryck sedan på {controls[proceed]}.
   # DRAFT (LOG N7.F7a): written by the build, not ethics-sourced. Efter det Nästa steg, medan
   # deltagaren gör en övningsskattning. Visar aldrig var markören hamnade.
   vas_training_wait: >-
@@ -418,15 +417,6 @@ say:
     däremellan upprepar jag testerna på huden och du skattar beröringen. Följ bara skärmen.
   # DRAFT (LOG N7.F11c10): written by the build, not ethics-sourced
   intervention_end: Beröringen är slut. Nu gör vi om hudmätningarna från början av besöket.
-  # DRAFT (LOG N7.F7a): written by the build, not ethics-sourced. Vad försöksledaren säger om
-  # proportionalitet i VAS-övningen (SPEC.md 10.6), visat i `instructions.vas_training` som
-  # {explanation}. Det stod på deltagarens skärm fram till S:s lista efter labbkörningen (5 okt
-  # 2026); det är deltagartextens tidigare mening (SPEC.md 10.6). En nyckel per övad skala,
-  # samma skalor som deltagartextens `training`.
-  proportionality:
-    pain: Ett märke dubbelt så långt ut på linjen betyder att det gjorde dubbelt så ont.
-    intensity: Ett märke dubbelt så långt ut på linjen betyder att beröringen kändes dubbelt så intensiv.
-    pleasantness: Ett märke dubbelt så långt ut på linjen betyder att beröringen kändes dubbelt så behaglig.
 
 # Tangenterna för de vanliga knapparna, visade på knapparna. Tangentnamn som Qt läser dem.
 keys:
