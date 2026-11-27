@@ -174,10 +174,10 @@ screens:
     Skatta var och en på linjen.
 
     Tryck på ▶ för att börja.
-  # DRAFT (LOG N7.F11c1): written by the build, not ethics-sourced
+  # DRAFT (LOG N7.F11c1, N7.F19f): written by the build, not ethics-sourced
   intro_match: |-
-    Nu turas två beröringar om på två ställen på armen.
-    Ställ in den andra så att den känns lika stark som den första.
+    Nu kommer du att känna två beröringar på två olika ställen på armen.
+    Ställ in den andra så att den känns likadan som den första.
 
     Tryck på ▶ för att börja.
   # DRAFT (LOG N7.F11c1): written by the build, not ethics-sourced
@@ -292,5 +292,6 @@ adjust_targets:
   # 90 %: P30 och P80 interpoleras och justeras inte fram.
   just_noticeable: Ställ in beröringen så att den är precis märkbar.
   just_uncomfortable: Ställ in beröringen så att den är precis obehaglig.
-  match: Ställ in den andra beröringen så att den känns lika stark som den första.
+  # DRAFT (LOG N7.F19f): written by the build, not ethics-sourced
+  match: Ställ in den andra beröringen så att den känns likadan som den första.
   most_pleasant: Ställ in beröringen så att den känns så behaglig som möjligt.
