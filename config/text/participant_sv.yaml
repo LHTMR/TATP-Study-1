@@ -124,9 +124,9 @@ screens:
   # S:s lydelse, 16 okt 2026 (LOG N7.F14d). Ett uppehåll mellan två stimuli längre än
   # `cues.please_wait_min_s`, så att pausen ser avsiktlig ut och inte som ett fel.
   please_wait: Vänta.
+  # DRAFT (LOG N7.F19e): written by the build, not ethics-sourced
   session_end: |-
-    Då är dagens besök slut.
-    Tack.
+    Tack för ditt besök! Sessionen är nu slut.
     Vänta kvar tills försöksledaren kommer.
   # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
   paused: |-
