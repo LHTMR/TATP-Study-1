@@ -45,7 +45,8 @@ terms:
   # De två sorternas interventionsblock, fylls i status.block_label. Samma i alla betingelser,
   # så namnen avslöjar ingenting (SPEC.md 16).
   block_types:
-    pinprick: filament
+    # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+    pinprick: nylontråd
     touch: beröring
   # Språkvalen i startfönstret, vart och ett på sitt eget språk.
   languages:
@@ -106,28 +107,29 @@ instructions:
   # med en mening ur `say:` på DELTAGARENS språk, eftersom den sägs till deltagaren (LOG
   # N7.F11b19); fjärrkontrollens knappsymboler ({confirm} ...) från hardware.yaml; och stegets
   # egna värden.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
   monofilament: >-
-    Applicera vinkelrätt från cirka 3 cm. Böj filamentet till ungefär tre fjärdedelar av dess
+    Applicera vinkelrätt från cirka 3 cm. Böj nylontråden till ungefär tre fjärdedelar av dess
     utsträckta längd, håll kvar i cirka 1 s, ingen sidorörelse, lyft sedan långsamt. Håll
     appliceringsstället utom synhåll för deltagaren.
   # Filamenten benämns med gramsiffran som står tryckt på dem (SPEC.md 8.1), kraften efter.
   # "Nu:" så att den pågående appliceringen aldrig ser ut som den förra (LOG N7.F11b8).
   # Under deltagarens "Gör dig redo": vad som ska vara redo, och var (LOG N7.F16f).
-  # DRAFT (LOG N7.F16f): written by the build, not ethics-sourced
-  prepare_filament: 'Gör dig redo: filamentet {filament} g ({force_mn} mN), plats {site}, {region} zonen.'
+  # DRAFT (LOG N7.F16f, N7.F19b): written by the build, not ethics-sourced
+  prepare_filament: 'Gör dig redo: nylontråden {filament} g ({force_mn} mN), plats {site}, {region} zonen.'
   # DRAFT (LOG N7.F16f): written by the build, not ethics-sourced
   prepare_brush: 'Gör dig redo: penseln, plats {site}, {region} zonen.'
   # När förvarningen är slut. Trycket säger att det är applicerat, och skattningen visas
   # räknat från det (S, 20 okt 2026; LOG N7.F16f).
-  # DRAFT (LOG N7.F11b8, N7.F16f): written by the build, not ethics-sourced
-  apply_filament: 'Nu: applicera filamentet {filament} g ({force_mn} mN) på plats {site}, {region} zonen, och tryck sedan på {controls[proceed]}.'
+  # DRAFT (LOG N7.F11b8, N7.F16f, N7.F19b): written by the build, not ethics-sourced
+  apply_filament: 'Nu: applicera nylontråden {filament} g ({force_mn} mN) på plats {site}, {region} zonen, och tryck sedan på {controls[proceed]}.'
   # Ett drag på cirka 2 cm, aldrig upprepat: upprepning höjer smärtan (docs/research/RB2).
   # DRAFT (LOG N7.F11b8, N7.F16f): written by the build, not ethics-sourced
   apply_brush: 'Nu: borsta den {region} zonen på plats {site}, ett enda drag på cirka 2 cm, och tryck sedan på {controls[proceed]}.'
   # Efter trycket, medan deltagaren skattar: vad som applicerades, och inget kvar att göra
   # (LOG N7.F17e).
-  # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
-  applied_filament: 'Applicerat: filamentet {filament} g ({force_mn} mN) på plats {site}, {region} zonen.'
+  # DRAFT (LOG N7.F17e, N7.F19b): written by the build, not ethics-sourced
+  applied_filament: 'Applicerat: nylontråden {filament} g ({force_mn} mN) på plats {site}, {region} zonen.'
   # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
   applied_brush: 'Applicerat: penseldraget på plats {site}, den {region} zonen.'
   # DRAFT (LOG N7.F11b8, N7.F14c): written by the build, not ethics-sourced. Det slumpade
@@ -140,16 +142,17 @@ instructions:
   # DRAFT (LOG N7.F14c): written by the build, not ethics-sourced; "Deliver in" är S:s.
   # Uppehållet före en applicering, så att försöksledaren kan förbereda den (S, 16 okt 2026):
   # vad som kommer härnäst, med nedräkning i hela sekunder till varningssignalen.
-  next_filament: 'Nästa: filamentet {filament} g ({force_mn} mN) på plats {site}, {region} zonen. Applicera om {seconds} s.'
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+  next_filament: 'Nästa: nylontråden {filament} g ({force_mn} mN) på plats {site}, {region} zonen. Applicera om {seconds} s.'
   next_brush: 'Nästa: penseln på plats {site}, {region} zonen. Applicera om {seconds} s.'
   # DRAFT (LOG N7.F14c): written by the build, not ethics-sourced. Statusraden under det
   # uppehållet: appliceringen som just skattades, aldrig skattningen (Bilaga 3a:
   # försöksledaren ser inte deltagarens skattningar).
   received_filament: 'Svar mottaget: {filament} g på plats {site}.'
   received_brush: 'Svar mottaget: penseln på plats {site}.'
-  # DRAFT (LOG N7.F11b11): written by the build, not ethics-sourced. {step} är
+  # DRAFT (LOG N7.F11b11, N7.F19b): written by the build, not ethics-sourced. {step} är
   # mapping.step_size_mm.
-  mapping_path: 'Bana {path}: flytta filamentet {step} mm inåt vid varje taktsignal. Tryck på {controls[proceed]} när deltagaren säger till att känslan förändras, och markera gränsen på huden.'
+  mapping_path: 'Bana {path}: flytta nylontråden {step} mm inåt vid varje taktsignal. Tryck på {controls[proceed]} när deltagaren säger till att känslan förändras, och markera gränsen på huden.'
   # Läses högt före första banan: `say.mapping`.
   mapping_script: 'Säg högt: "{say[mapping]}"'
   mapping_distances: Mät varje gräns från mitten av den primära zonen och skriv in de fyra avstånden i mm när det passar. Detta avbryter aldrig sessionen.
@@ -191,10 +194,10 @@ instructions:
   rekindle_remove: Ta bort termoden och tryck sedan på {controls[proceed]}. Plaggets beröring startar igen.
   # SPEC.md 7.4, 8.3: programmet tar tid, försöksledaren startar. En per sorts serie, och den
   # säger vad som snart ska appliceras (LOG N7.F11b7). {n} är det konfigurerade antalet.
-  # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
+  # DRAFT (LOG N7.F11b7, N7.F19b): written by the build, not ethics-sourced
   ready_long: >-
-    Filamentserie i den {region} zonen, med början på filamentet {filament} g. Ha filamenten
-    till hands och tryck sedan på {controls[proceed]}.
+    Nylontrådsserie i den {region} zonen, med början på nylontråden {filament} g. Ha
+    nylontrådarna till hands och tryck sedan på {controls[proceed]}.
   # DRAFT (LOG N7.F16l): written by the build, not ethics-sourced. I början av
   # försensibiliseringen, innan något mäts på den huden (S, 20 okt 2026).
   mark_zone: >-
@@ -203,13 +206,13 @@ instructions:
   # DRAFT (LOG N7.F11b14): written by the build, not ethics-sourced. Före sessionens första
   # smärtmätning, som följs av övningen på smärtskalan.
   ready_long_first: 'Första smärtmätningarna. Säg: "{say[first_pain]}" Tryck sedan på {controls[proceed]}.'
-  # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
-  ready_short: '{n} appliceringar med filamentet {filament} g i den {region} zonen. Ha det till hands och tryck sedan på {controls[proceed]}.'
+  # DRAFT (LOG N7.F11b7, N7.F19b): written by the build, not ethics-sourced
+  ready_short: '{n} appliceringar med nylontråden {filament} g i den {region} zonen. Ha den till hands och tryck sedan på {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
   ready_brush: '{n} penseldrag i den {region} zonen. Ha penseln till hands och tryck sedan på {controls[proceed]}.'
-  # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced. Ett filamentblock under
-  # interventionen: {ready} är `ready_short`.
-  ready_pinprick_block: 'Filamentblock {block}: {ready}'
+  # DRAFT (LOG N7.F11b7, N7.F19b): written by the build, not ethics-sourced. Ett
+  # nylontrådsblock under interventionen: {ready} är `ready_short`.
+  ready_pinprick_block: 'Nylontrådsblock {block}: {ready}'
   # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
   ready_touch_block: 'Beröringsblock {block}: inget att applicera. Tryck på {controls[proceed]} så skattar deltagaren beröringen.'
   # DRAFT (LOG N7.F11b11): written by the build, not ethics-sourced
@@ -289,13 +292,13 @@ instructions:
   touchcal_preference: 'Beröringskalibrering, steg 6 av 6: deltagaren väljer en sorts beröring.'
   # DRAFT (LOG N7.F11b18): written by the build, not ethics-sourced
   touchcal_fit_review: 'Skattningen i beröringskalibreringen är klar. Tryck på {controls[fit_accept]} eller {controls[fit_rerun]}.'
-  # DRAFT (LOG N7.F11b15): written by the build, not ethics-sourced
-  f40_fit_review: 'Skattningen av filamentkraften (F40) är klar. Tryck på {controls[fit_accept]} eller {controls[fit_rerun]}.'
+  # DRAFT (LOG N7.F11b15, N7.F19b): written by the build, not ethics-sourced
+  f40_fit_review: 'Skattningen av nylontrådens kraft (F40) är klar. Tryck på {controls[fit_accept]} eller {controls[fit_rerun]}.'
   # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced. The same three once no
   # re-runs are left, when Re-run is not offered (`NO_RERUNS_LEFT`).
   touchcal_fit_review_last: 'Skattningen i beröringskalibreringen är klar, och inga omkörningar finns kvar. Tryck på {controls[fit_accept]}.'
-  # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
-  f40_fit_review_last: 'Skattningen av filamentkraften (F40) är klar, och inga omkörningar finns kvar. Tryck på {controls[fit_accept]}.'
+  # DRAFT (LOG N7.F17e, N7.F19b): written by the build, not ethics-sourced
+  f40_fit_review_last: 'Skattningen av nylontrådens kraft (F40) är klar, och inga omkörningar finns kvar. Tryck på {controls[fit_accept]}.'
   # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
   touchcal_stage1_failed_last: 'Skattningen klarade inte kvalitetskontrollen ({value}), och inga omkörningar finns kvar. Tryck på {controls[fit_accept]} för att fortsätta, flaggad.'
   # DRAFT (LOG N7.F11b6): written by the build, not ethics-sourced
@@ -376,8 +379,9 @@ say:
   # muntligt, så det här är enda stället formuleringen finns -- det finns ingen deltagarskärm
   # för kartläggningen. Exemplen på förändringen är Bilaga 1:s egna ("burning", "tenderness",
   # "more intense pricking"); behåll dem, det är vad planen säger att deltagaren får höra.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
   mapping: >-
-    Jag kommer att röra vid dig med det här filamentet och flytta ett litet steg i taget mot
+    Jag kommer att röra vid dig med den här nylontråden och flytta ett litet steg i taget mot
     det markerade området. Säg till så snart känslan tydligt förändras – brännande, ömmande
     eller vassare stick.
   # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Innan termoden placeras.
@@ -392,12 +396,13 @@ say:
   training_scale: Nu är det ingen beröring. Det här är skalan du kommer att använda.
   # DRAFT (LOG N7.F11b6): written by the build, not ethics-sourced
   rerun: Vi gör inställningarna och skattningarna en gång till.
-  # DRAFT (LOG N7.F12g3): written by the build, not ethics-sourced. Penseln skattas också på
-  # smärtskalan (study1.yaml brush.rating_scale). Ordvalet följer samtyckesdokumentet
-  # (UI_PRINCIPLES.md 2.4). Signalen är nu texten "Gör dig redo" (N7.F12g1), inte en cirkel;
-  # varje hudtest är ett verkligt stimulus, så det stämmer att något följer.
+  # DRAFT (LOG N7.F12g3, N7.F19b): written by the build, not ethics-sourced. Penseln skattas
+  # också på smärtskalan (study1.yaml brush.rating_scale). "Tunna nylontrådar" ersätter
+  # samtyckesdokumentets "tunna plastfilament" (S, 23 nov 2026; UI_PRINCIPLES.md 2.4).
+  # Signalen är nu texten "Gör dig redo" (N7.F12g1), inte en cirkel; varje hudtest
+  # är ett verkligt stimulus, så det stämmer att något följer.
   first_pain: >-
-    Nu ska jag testa huden med tunna plastfilament och en mjuk pensel. Varje gång säger
+    Nu ska jag testa huden med tunna nylontrådar och en mjuk pensel. Varje gång säger
     skärmen att du ska göra dig redo, du känner det, sedan skattar du på linjen hur smärtsamt
     det var. Den första linjen är en övning.
   # DRAFT (LOG N7.F11b13): written by the build, not ethics-sourced. {hours} fylls i efteråt.
@@ -457,8 +462,10 @@ controls:
   # DRAFT (LOG N7.F10a): written by the build, not ethics-sourced. Shown in the emptied note
   # field once the note is written to the log.
   note_saved: 'Anteckningen sparades {time}. Skriv en ny här.'
-  substitution: Filament använt i stället (g)
-  record_substitution: Registrera filament
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+  substitution: Nylontråd använd i stället (g)
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+  record_substitution: Registrera nylontråd
   distances: 'Kartläggningsavstånd (mm), mätta från mitten av den primära zonen:'
   enter_distances: Registrera avstånd
   open_distances: Kartläggningsavstånd…
@@ -515,26 +522,29 @@ warnings:
   cloud_sync: >-
     Datamappen ligger i ett molnsynkat träd ({value}). Detta registreras i sessionsfilen. Flytta
     data till en lokal mapp om det går.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
   filaments_unweighed: >-
-    Inga uppmätta filamentkrafter. Nominella krafter avviker från uppmätta med upp till cirka
+    Inga uppmätta krafter för nylontrådarna. Nominella krafter avviker från uppmätta med upp till cirka
     20 % (Berquin et al. 2010). Väg uppsättningen under Instrument och miljö innan data samlas in.
   open_items: 'Olösta konfigurationsplatshållare: {value}'
-  # DRAFT (LOG N7.F11b15): written by the build, not ethics-sourced. Kort nog att dela
+  # DRAFT (LOG N7.F11b15, N7.F19b): written by the build, not ethics-sourced. Kort nog att dela
   # statusraden med `application_cap` (tests/test_ui.py).
   out_of_range: >-
-    Filamenten tog slut ({value}), vilket är vanligt. Yttersta filamentet används och
+    Nylontrådarna tog slut ({value}), vilket är vanligt. Yttersta nylontråden används och
     flaggas.
   # DRAFT (LOG N7.F11b16): written by the build, not ethics-sourced
   application_cap: Gränsen på {value} appliceringar nåddes; bästa skattningen används och flaggas.
-  substitution_unknown: Inget filament märkt {filament} g finns. Utbytet registrerades inte.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+  substitution_unknown: Ingen nylontråd märkt {filament} g finns. Utbytet registrerades inte.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
   substitution_not_lower: >-
-    Filamentet {filament} g är inte lättare än det som efterfrågades. Det registreras som
+    Nylontråden {filament} g är inte lättare än den som efterfrågades. Det registreras som
     applicerat.
-  # DRAFT (LOG N7.F11b20): written by the build, not ethics-sourced. Ett filament som skrevs
-  # in i utbytesfältet men aldrig registrerades innan försöket tog slut; {controls[...]} är en
-  # knapp.
+  # DRAFT (LOG N7.F11b20, N7.F19b): written by the build, not ethics-sourced. En nylontråd som
+  # skrevs in i utbytesfältet men aldrig registrerades innan försöket tog slut; {controls[...]}
+  # är en knapp.
   substitution_not_recorded: >-
-    "{value}" skrevs in som använt filament men registrerades inte, så försöket behåller det
+    "{value}" skrevs in som använd nylontråd men registrerades inte, så försöket behåller den
     efterfrågade. Om det användes: skriv en anteckning eller tryck på
     {controls[discard_repeat]}.
   distance_implausible: >-
@@ -627,10 +637,10 @@ demo:
   worn_note: 'Plagget bärs: bara personer, ingen automatik eller framspolning.'
   worn_note_detail: 'Någon kan ha plagget på sig: deltagaren och försöksledaren är personer, inte simuleringar, och automatisk körning och framspolning är avstängda.'
   # Hur en demonstration skiljer sig från en session, sagt där det gäller (LOG N7.F17d).
-  # DRAFT (LOG N7.F17d): written by the build, not ethics-sourced
+  # DRAFT (LOG N7.F17d; rests_detail also N7.F19b): written by the build, not ethics-sourced
   session_differs:
     rests: 'Demovila: {demo} s (session: {low}–{high} s)'
-    rests_detail: 'En demonstration vilar {demo} s mellan appliceringarna med filament eller pensel. En session väntar {low}–{high} s, räknat från varje applicering.'
+    rests_detail: 'En demonstration vilar {demo} s mellan appliceringarna med nylontråd eller pensel. En session väntar {low}–{high} s, räknat från varje applicering.'
     estimation: 'Demo: {demo} s per beröring (session: {session} s)'
     estimation_detail: 'På mockplagget ger skattningsserien {demo} s åt varje beröring. En session ger {session} s, så att ett riktigt plagg hinner fyllas och tömmas.'
     garment: 'Bara demo: kanalerna visas'
@@ -699,13 +709,15 @@ preflight:
   # stoppar sessionen; en varning visas och sessionen får fortsätta. {value} fylls i.
   session_completed: Session {value} för denna deltagare är redan genomförd. Den körs inte igen.
   code_not_allocated: Deltagarkoden {value} finns inte i allokeringsfilen. Kontrollera koden.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
   previous_session_missing: >-
     Inga data hittades för session {value} för denna deltagare. Sessionen kan köras, men dess
-    första kalibrering börjar från det konfigurerade filamentet i stället för föregående
+    första kalibrering börjar från den konfigurerade nylontråden i stället för föregående
     sessions skattning, och loggen registrerar det.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
   previous_estimate_missing: >-
     Session {value} för denna deltagare har ingen godkänd skattning före sensitisering. Denna
-    sessions första kalibrering börjar i stället från det konfigurerade filamentet, och loggen
+    sessions första kalibrering börjar i stället från den konfigurerade nylontråden, och loggen
     registrerar det.
   session_aborted_before: >-
     Session {value} för denna deltagare har startats tidigare och avbrutits. En ny session
@@ -789,7 +801,8 @@ launcher:
   # DRAFT (LOG N7.D23): written by the build, not ethics-sourced
   run_demo_detail: Visa programmet utan deltagare. Inget som registreras är studiedata.
   instruments: Instrument och miljö
-  instruments_detail: Skriv in vägda filamentkrafter och dagens rumstemperatur och luftfuktighet.
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+  instruments_detail: Skriv in nylontrådarnas vägda krafter och dagens rumstemperatur och luftfuktighet.
   design_pattern: Skapa ett mönster
   design_pattern_detail: Skapa mönster för plagget, förhandsgranska dem och spara dem i en mönstermapp. Endast för S. Verktyget visar mönstrens namn och form, så en försöksledare som kör sessioner öppnar det aldrig.
   preview_schedule: Förhandsgranska schemat
@@ -839,7 +852,8 @@ launcher:
 instruments:
   # SPEC.md 8.1. Skriver de uppmätta krafterna och vägningsdatumet till config/filaments.yaml.
   title: Instrument och miljö
-  filaments: Filamentkrafter
+  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+  filaments: Nylontrådarnas krafter
   # DRAFT (LOG N7.U1): written by the build, not ethics-sourced
   filaments_hint: Skriv in det vågen visar, i gram. Kraften i mN som sparas visas bredvid.
   label: Märkning (g)
@@ -852,8 +866,8 @@ instruments:
   weighing_date: 'Vägningsdatum (ÅÅÅÅ-MM-DD):'
   save_forces: Spara krafterna
   saved: 'Sparade {value} uppmätta krafter i filaments.yaml.'
-  # DRAFT (LOG N7.U1): written by the build, not ethics-sourced
-  invalid_force: 'Filament {filament} g: {value} är inte en vikt i gram över noll.'
+  # DRAFT (LOG N7.U1, N7.F19b): written by the build, not ethics-sourced
+  invalid_force: 'Nylontråd {filament} g: {value} är inte en vikt i gram över noll.'
   invalid_date: '{value} är inte ett datum på formen ÅÅÅÅ-MM-DD.'
   date_required: Skriv in vägningsdatumet innan uppmätta krafter sparas.
   nothing_to_save: Inga uppmätta krafter har skrivits in.
