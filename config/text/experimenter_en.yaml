@@ -376,13 +376,14 @@ instructions:
 say:
   # Read aloud before the first mapping path. The mapping is instructed verbally and the
   # participant answers verbally, so this is the only place the wording exists -- there is no
-  # participant mapping screen. Examples of the change are Bilaga 1's own ("burning",
-  # "tenderness", "more intense pricking"); keep them, they are what the plan says
-  # participants are told.
+  # participant mapping screen. No "marked area": the participant cannot see it. The examples
+  # of the change were Bilaga 1's own ("burning", "tenderness", "more intense pricking");
+  # "sharp" for the last is a deviation from Bilaga 1 (S, 27 Nov 2026; LOG N7.F19n).
+  # DRAFT (LOG N7.F19n): written by the build, not ethics-sourced
   mapping: >-
-    I will touch you with this filament, moving a small step at a time towards the marked
-    area. Tell me as soon as the feeling clearly changes — burning, tenderness, or a sharper
-    pricking.
+    I will touch your hand with a filament and move it a small step at a time. I will start
+    outside the area where we had the cream and move inwards. Tell me as soon as the touch
+    clearly changes. It may for example feel burning, tender or sharp.
   # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Before the thermode is placed.
   heat: You will now feel heat on your hand.
   # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Just before the heat starts.

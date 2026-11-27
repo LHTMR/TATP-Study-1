@@ -379,13 +379,14 @@ instructions:
 say:
   # Läses högt före första banan. Kartläggningen instrueras muntligt och deltagaren svarar
   # muntligt, så det här är enda stället formuleringen finns -- det finns ingen deltagarskärm
-  # för kartläggningen. Exemplen på förändringen är Bilaga 1:s egna ("burning", "tenderness",
-  # "more intense pricking"); behåll dem, det är vad planen säger att deltagaren får höra.
-  # DRAFT (LOG N7.F19b): written by the build, not ethics-sourced
+  # för kartläggningen. Inget "markerade området": deltagaren kan inte se det. Exemplen på
+  # förändringen var Bilaga 1:s egna ("burning", "tenderness", "more intense pricking");
+  # "vasst" för det sista är en avvikelse från Bilaga 1 (S, 27 nov 2026; LOG N7.F19n).
+  # DRAFT (LOG N7.F19b, N7.F19n): written by the build, not ethics-sourced
   mapping: >-
-    Jag kommer att röra vid dig med den här nylontråden och flytta ett litet steg i taget mot
-    det markerade området. Säg till så snart känslan tydligt förändras – brännande, ömmande
-    eller vassare stick.
+    Jag kommer att röra vid din hand med en nylontråd och flytta den ett litet steg i taget.
+    Jag börjar utanför området där vi hade krämen och rör mig inåt. Säg till så snart
+    beröringen tydligt förändras. Det kan till exempel kännas brännande, ömmande eller vasst.
   # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Innan termoden placeras.
   heat: Nu kommer du att känna värme på handen.
   # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Precis innan värmen startar.
