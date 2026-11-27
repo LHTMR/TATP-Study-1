@@ -120,15 +120,16 @@ instructions:
   # from it (S, 20 Oct 2026; LOG N7.F16f).
   # DRAFT (LOG N7.F11b8, N7.F16f): written by the build, not ethics-sourced
   apply_filament: 'Now: apply the {filament} g filament ({force_mn} mN) at site {site}, {region} zone, then press {controls[proceed]}.'
-  # One stroke of about 2 cm, never repeated: repetition raises pain (docs/research/RB2).
-  # DRAFT (LOG N7.F11b8, N7.F16f): written by the build, not ethics-sourced
-  apply_brush: 'Now: brush the {region} zone at site {site}, one single stroke of about 2 cm, then press {controls[proceed]}.'
+  # Four strokes of about 2 cm per application (S, 27 Nov 2026), a deviation from the single
+  # stroke of DFNS and docs/research/RB2, where repetition raises pain (LOG N7.F19j).
+  # DRAFT (LOG N7.F11b8, N7.F16f, N7.F19j): written by the build, not ethics-sourced
+  apply_brush: 'Now: brush the {region} zone at site {site}, 4 strokes of about 2 cm, then press {controls[proceed]}.'
   # After the press, while the participant rates: what was applied, and nothing still to do
   # (LOG N7.F17e; "then press" stayed up after the press).
   # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
   applied_filament: 'Applied: the {filament} g filament ({force_mn} mN) at site {site}, {region} zone.'
-  # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
-  applied_brush: 'Applied: the brush stroke at site {site}, {region} zone.'
+  # DRAFT (LOG N7.F17e, N7.F19j): written by the build, not ethics-sourced
+  applied_brush: 'Applied: 4 brush strokes at site {site}, {region} zone.'
   # DRAFT (LOG N7.F11b8, N7.F14c): written by the build, not ethics-sourced. The jittered gap
   # after a rating when no application follows it: the series is over. The response is
   # reported on the status line (`received_*`).
@@ -204,9 +205,10 @@ instructions:
   ready_long_first: 'First pain measures. Say: "{say[first_pain]}" Then press {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
   ready_short: '{n} applications of the {filament} g filament, {region} zone. Have it to hand, then press {controls[proceed]}.'
-  # DRAFT (LOG N7.F11b7, N7.F19c): written by the build, not ethics-sourced. Before each brush
-  # series the experimenter says `say.brush`.
-  ready_brush: '{n} brush strokes, {region} zone. Have the brush to hand. Say: "{say[brush]}" Then press {controls[proceed]}.'
+  # DRAFT (LOG N7.F11b7, N7.F19c, N7.F19j): written by the build, not ethics-sourced. Before
+  # each brush series the experimenter says `say.brush`. {n} counts applications, each of 4
+  # strokes.
+  ready_brush: '{n} brush applications of 4 strokes each, {region} zone. Have the brush to hand. Say: "{say[brush]}" Then press {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced. An intervention pinprick
   # block: {ready} is `ready_short`.
   ready_pinprick_block: 'Pinprick block {block}: {ready}'

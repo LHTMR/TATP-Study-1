@@ -123,15 +123,16 @@ instructions:
   # räknat från det (S, 20 okt 2026; LOG N7.F16f).
   # DRAFT (LOG N7.F11b8, N7.F16f, N7.F19b): written by the build, not ethics-sourced
   apply_filament: 'Nu: applicera nylontråden {filament} g ({force_mn} mN) på plats {site}, {region} zonen, och tryck sedan på {controls[proceed]}.'
-  # Ett drag på cirka 2 cm, aldrig upprepat: upprepning höjer smärtan (docs/research/RB2).
-  # DRAFT (LOG N7.F11b8, N7.F16f): written by the build, not ethics-sourced
-  apply_brush: 'Nu: borsta den {region} zonen på plats {site}, ett enda drag på cirka 2 cm, och tryck sedan på {controls[proceed]}.'
+  # Fyra drag på cirka 2 cm per applicering (S, 27 nov 2026), en avvikelse från DFNS och
+  # docs/research/RB2:s enda drag, där upprepning höjer smärtan (LOG N7.F19j).
+  # DRAFT (LOG N7.F11b8, N7.F16f, N7.F19j): written by the build, not ethics-sourced
+  apply_brush: 'Nu: borsta den {region} zonen på plats {site}, 4 drag på cirka 2 cm, och tryck sedan på {controls[proceed]}.'
   # Efter trycket, medan deltagaren skattar: vad som applicerades, och inget kvar att göra
   # (LOG N7.F17e).
   # DRAFT (LOG N7.F17e, N7.F19b): written by the build, not ethics-sourced
   applied_filament: 'Applicerat: nylontråden {filament} g ({force_mn} mN) på plats {site}, {region} zonen.'
-  # DRAFT (LOG N7.F17e): written by the build, not ethics-sourced
-  applied_brush: 'Applicerat: penseldraget på plats {site}, den {region} zonen.'
+  # DRAFT (LOG N7.F17e, N7.F19j): written by the build, not ethics-sourced
+  applied_brush: 'Applicerat: 4 penseldrag på plats {site}, den {region} zonen.'
   # DRAFT (LOG N7.F11b8, N7.F14c): written by the build, not ethics-sourced. Det slumpade
   # uppehållet efter en skattning när ingen applicering följer: serien är slut. Svaret
   # rapporteras på statusraden (`received_*`).
@@ -208,9 +209,10 @@ instructions:
   ready_long_first: 'Första smärtmätningarna. Säg: "{say[first_pain]}" Tryck sedan på {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7, N7.F19b): written by the build, not ethics-sourced
   ready_short: '{n} appliceringar med nylontråden {filament} g i den {region} zonen. Ha den till hands och tryck sedan på {controls[proceed]}.'
-  # DRAFT (LOG N7.F11b7, N7.F19c): written by the build, not ethics-sourced. Före varje
-  # penselserie säger försöksledaren `say.brush`.
-  ready_brush: '{n} penseldrag i den {region} zonen. Ha penseln till hands. Säg: "{say[brush]}" Tryck sedan på {controls[proceed]}.'
+  # DRAFT (LOG N7.F11b7, N7.F19c, N7.F19j): written by the build, not ethics-sourced. Före
+  # varje penselserie säger försöksledaren `say.brush`. {n} räknar appliceringar, med 4 drag
+  # i varje.
+  ready_brush: '{n} appliceringar med penseln, 4 drag i varje, i den {region} zonen. Ha penseln till hands. Säg: "{say[brush]}" Tryck sedan på {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7, N7.F19b): written by the build, not ethics-sourced. Ett
   # nylontrådsblock under interventionen: {ready} är `ready_short`.
   ready_pinprick_block: 'Nylontrådsblock {block}: {ready}'
