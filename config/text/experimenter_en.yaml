@@ -146,9 +146,9 @@ instructions:
   # not see the participant's ratings).
   received_filament: 'Response received: {filament} g at site {site}.'
   received_brush: 'Response received: brush at site {site}.'
-  # DRAFT (LOG N7.F11b11): written by the build, not ethics-sourced. {step} is
+  # DRAFT (LOG N7.F11b11, N7.F19i): written by the build, not ethics-sourced. {step} is
   # mapping.step_size_mm.
-  mapping_path: 'Path {path}: move the filament {step} mm inward on each tick. When the participant reports a change, press {controls[proceed]} and mark the border on the skin.'
+  mapping_path: 'Path {path}: move the filament {step} mm inward on each tick. Move straight on the first one or two paths, then vary the line slightly so the participant cannot anticipate the next touch. When the participant reports a change, press {controls[proceed]} and mark the border on the skin.'
   # Read aloud before the first path: `say.mapping`.
   mapping_script: 'Say aloud: "{say[mapping]}"'
   mapping_distances: Measure each border from the centre of the primary zone, and enter the four distances in mm whenever convenient. This never blocks the session.

@@ -150,9 +150,9 @@ instructions:
   # försöksledaren ser inte deltagarens skattningar).
   received_filament: 'Svar mottaget: {filament} g på plats {site}.'
   received_brush: 'Svar mottaget: penseln på plats {site}.'
-  # DRAFT (LOG N7.F11b11, N7.F19b): written by the build, not ethics-sourced. {step} är
+  # DRAFT (LOG N7.F11b11, N7.F19b, N7.F19i): written by the build, not ethics-sourced. {step} är
   # mapping.step_size_mm.
-  mapping_path: 'Bana {path}: flytta nylontråden {step} mm inåt vid varje taktsignal. Tryck på {controls[proceed]} när deltagaren säger till att känslan förändras, och markera gränsen på huden.'
+  mapping_path: 'Bana {path}: flytta nylontråden {step} mm inåt vid varje taktsignal. Flytta rakt på de första en eller två banorna, variera sedan linjen något så att deltagaren inte kan förutse nästa beröring. Tryck på {controls[proceed]} när deltagaren säger till att känslan förändras, och markera gränsen på huden.'
   # Läses högt före första banan: `say.mapping`.
   mapping_script: 'Säg högt: "{say[mapping]}"'
   mapping_distances: Mät varje gräns från mitten av den primära zonen och skriv in de fyra avstånden i mm när det passar. Detta avbryter aldrig sessionen.
