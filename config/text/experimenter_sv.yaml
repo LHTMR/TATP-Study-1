@@ -208,8 +208,9 @@ instructions:
   ready_long_first: 'Första smärtmätningarna. Säg: "{say[first_pain]}" Tryck sedan på {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7, N7.F19b): written by the build, not ethics-sourced
   ready_short: '{n} appliceringar med nylontråden {filament} g i den {region} zonen. Ha den till hands och tryck sedan på {controls[proceed]}.'
-  # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
-  ready_brush: '{n} penseldrag i den {region} zonen. Ha penseln till hands och tryck sedan på {controls[proceed]}.'
+  # DRAFT (LOG N7.F11b7, N7.F19c): written by the build, not ethics-sourced. Före varje
+  # penselserie säger försöksledaren `say.brush`.
+  ready_brush: '{n} penseldrag i den {region} zonen. Ha penseln till hands. Säg: "{say[brush]}" Tryck sedan på {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7, N7.F19b): written by the build, not ethics-sourced. Ett
   # nylontrådsblock under interventionen: {ready} är `ready_short`.
   ready_pinprick_block: 'Nylontrådsblock {block}: {ready}'
@@ -396,15 +397,19 @@ say:
   training_scale: Nu är det ingen beröring. Det här är skalan du kommer att använda.
   # DRAFT (LOG N7.F11b6): written by the build, not ethics-sourced
   rerun: Vi gör inställningarna och skattningarna en gång till.
-  # DRAFT (LOG N7.F12g3, N7.F19b): written by the build, not ethics-sourced. Penseln skattas
-  # också på smärtskalan (study1.yaml brush.rating_scale). "Tunna nylontrådar" ersätter
+  # DRAFT (LOG N7.F12g3, N7.F19b, N7.F19c): written by the build, not ethics-sourced. Bara
+  # nylontrådarna; penseln presenteras av `say.brush` (N7.F19c). "Tunna nylontrådar" ersätter
   # samtyckesdokumentets "tunna plastfilament" (S, 23 nov 2026; UI_PRINCIPLES.md 2.4).
-  # Signalen är nu texten "Gör dig redo" (N7.F12g1), inte en cirkel; varje hudtest
-  # är ett verkligt stimulus, så det stämmer att något följer.
+  # Signalen är nu texten "Gör dig redo" (N7.F12g1), inte en cirkel; varje hudtest är ett
+  # verkligt stimulus, så det stämmer att något följer.
   first_pain: >-
-    Nu ska jag testa huden med tunna nylontrådar och en mjuk pensel. Varje gång säger
-    skärmen att du ska göra dig redo, du känner det, sedan skattar du på linjen hur smärtsamt
-    det var. Den första linjen är en övning.
+    Nu ska jag testa huden med tunna nylontrådar. Varje gång säger skärmen att du ska göra
+    dig redo, du känner det, sedan skattar du på linjen hur smärtsamt det var. Den första
+    linjen är en övning.
+  # DRAFT (LOG N7.F19c): written by the build, not ethics-sourced. Sägs före varje penselserie
+  # (`instructions.ready_brush`); penseln skattas också på smärtskalan (study1.yaml
+  # brush.rating_scale).
+  brush: Nu ska jag testa huden med en mjuk pensel. Du skattar den på samma linje.
   # DRAFT (LOG N7.F11b13): written by the build, not ethics-sourced. {hours} fylls i efteråt.
   intervention: >-
     Nästa del tar ungefär {hours} timmar. Du kommer att känna beröring från plagget, och

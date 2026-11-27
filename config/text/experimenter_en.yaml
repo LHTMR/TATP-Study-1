@@ -204,8 +204,9 @@ instructions:
   ready_long_first: 'First pain measures. Say: "{say[first_pain]}" Then press {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
   ready_short: '{n} applications of the {filament} g filament, {region} zone. Have it to hand, then press {controls[proceed]}.'
-  # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced
-  ready_brush: '{n} brush strokes, {region} zone. Have the brush to hand, then press {controls[proceed]}.'
+  # DRAFT (LOG N7.F11b7, N7.F19c): written by the build, not ethics-sourced. Before each brush
+  # series the experimenter says `say.brush`.
+  ready_brush: '{n} brush strokes, {region} zone. Have the brush to hand. Say: "{say[brush]}" Then press {controls[proceed]}.'
   # DRAFT (LOG N7.F11b7): written by the build, not ethics-sourced. An intervention pinprick
   # block: {ready} is `ready_short`.
   ready_pinprick_block: 'Pinprick block {block}: {ready}'
@@ -392,13 +393,17 @@ say:
   training_scale: There is no touch now. This is the scale you will use.
   # DRAFT (LOG N7.F11b6): written by the build, not ethics-sourced
   rerun: We will do the settings and ratings once more.
-  # DRAFT (LOG N7.F12g3): written by the build, not ethics-sourced. The brush is rated on the
-  # pain scale too (study1.yaml brush.rating_scale). The cue is now the text "Get ready"
+  # DRAFT (LOG N7.F12g3, N7.F19c): written by the build, not ethics-sourced. The filaments
+  # only; the brush is introduced by `say.brush` (N7.F19c). The cue is now the text "Get ready"
   # (N7.F12g1), not a circle; every skin test is a real stimulus, so saying one follows is true.
   first_pain: >-
-    Next I will test the skin with thin plastic filaments and a soft brush. Each time the
-    screen says get ready, you feel it, then you rate on the line how painful it was. The
-    first line is practice.
+    Next I will test the skin with thin plastic filaments. Each time the screen says get
+    ready, you feel it, then you rate on the line how painful it was. The first line is
+    practice.
+  # DRAFT (LOG N7.F19c): written by the build, not ethics-sourced. Said before each brush
+  # series (`instructions.ready_brush`); the brush is rated on the pain scale too (study1.yaml
+  # brush.rating_scale).
+  brush: Now I will test the skin with a soft brush. You rate it on the same line.
   # DRAFT (LOG N7.F11b13): written by the build, not ethics-sourced. {hours} is filled after.
   intervention: >-
     The next part takes about {hours} hours. You will feel touch from the garment, and in
