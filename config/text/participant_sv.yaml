@@ -27,7 +27,8 @@ vas:
   intensity:
     question: Hur intensiv är beröringen från plagget just nu?
     anchors:
-      - {pct: 0.0, label: ingen känsla alls}
+      # DRAFT (LOG N7.F19g): written by the build, not ethics-sourced. The 0 % label only.
+      - {pct: 0.0, label: inte märkbar}
       - {pct: 10.0, label: precis märkbar}
       - {pct: 90.0, label: precis obehaglig}
       - {pct: 100.0, label: mycket intensiv}
