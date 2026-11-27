@@ -167,11 +167,12 @@ instructions:
   practice_intro: >-
     The participant is reading that the rating-scale practice comes next, and presses
     {confirm} to start it.
-  # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. {minutes} is the
-  # sensitisation window's length (schedule.yaml), inside `say.heat`.
+  # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Supersedes N7.F11b9's
+  # wording; the experimenter now says `say.heat_starting` just before starting the heat.
   thermode_start: >-
-    Heat: tell the participant "{say[heat]}" Place the thermode (50 °C) on the primary zone
-    and press {controls[proceed]} the moment it starts heating: this is time zero.
+    Heat: tell the participant "{say[heat]}" Place the thermode (50 °C) on the primary zone.
+    Say "{say[heat_starting]}" Start the heat on the thermode, and press {controls[proceed]}
+    immediately after: this is time zero.
   # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. While the heat is on.
   heat_on: Heat on. Remove the thermode when the capsaicin is due.
   # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced
@@ -379,8 +380,10 @@ say:
     I will touch you with this filament, moving a small step at a time towards the marked
     area. Tell me as soon as the feeling clearly changes — burning, tenderness, or a sharper
     pricking.
-  # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. {minutes} is filled after.
-  heat: You will now feel heat on your hand for {minutes} minutes.
+  # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Before the thermode is placed.
+  heat: You will now feel heat on your hand.
+  # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Just before the heat starts.
+  heat_starting: The heat is starting now.
   # DRAFT (LOG N7.F11b4): written by the build, not ethics-sourced
   earplugs: You will set the noise again from the start, the same way.
   # DRAFT (LOG N7.F11b3): written by the build, not ethics-sourced

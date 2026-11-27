@@ -168,11 +168,12 @@ instructions:
   practice_intro: >-
     Deltagaren läser att övningen med skattningsskalan kommer härnäst och trycker på {confirm}
     för att börja den.
-  # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. {minutes} är
-  # sensitiseringsfönstrets längd (schedule.yaml), inuti `say.heat`.
+  # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Ersätter N7.F11b9:s
+  # formulering; försöksledaren säger nu `say.heat_starting` precis innan värmen startas.
   thermode_start: >-
-    Värme: säg till deltagaren "{say[heat]}" Placera termoden (50 °C) på den primära zonen och
-    tryck på {controls[proceed]} i samma stund som den börjar värma: det är tid noll.
+    Värme: säg till deltagaren "{say[heat]}" Placera termoden (50 °C) på den primära zonen.
+    Säg "{say[heat_starting]}" Starta värmen på termoden och tryck på {controls[proceed]}
+    direkt efteråt: det är tid noll.
   # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. Medan värmen är på.
   heat_on: Värmen är på. Ta bort termoden när det är dags för capsaicin.
   # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced
@@ -379,8 +380,10 @@ say:
     Jag kommer att röra vid dig med det här filamentet och flytta ett litet steg i taget mot
     det markerade området. Säg till så snart känslan tydligt förändras – brännande, ömmande
     eller vassare stick.
-  # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. {minutes} fylls i efteråt.
-  heat: Nu kommer du att känna värme på handen i {minutes} minuter.
+  # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Innan termoden placeras.
+  heat: Nu kommer du att känna värme på handen.
+  # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Precis innan värmen startar.
+  heat_starting: Nu börjar värmen.
   # DRAFT (LOG N7.F11b4): written by the build, not ethics-sourced
   earplugs: Du ställer in bruset igen från början, på samma sätt.
   # DRAFT (LOG N7.F11b3): written by the build, not ethics-sourced
