@@ -89,7 +89,7 @@ from tatp.devices import (
     probe_request,
     serve_command,
 )
-from tatp.garment.base import GarmentController, GarmentError, Limits
+from tatp.garment.base import GarmentController, GarmentError, Limits, pilot_only_channel
 from tatp.remote_keys import (
     RAW_INPUT,
     RAW_INPUT_FAILED,
@@ -600,7 +600,10 @@ class HardwareCheckDialog(QDialog):
         named.setText(self.words["channels"])
         channels.addWidget(named)
         n_channels = max(driver.n_channels for driver in DRIVERS.values())
-        for channel in range(1, n_channels + 1):
+        only = pilot_only_channel(self.hardware)
+        # PILOTING ONLY (docs/LOG.md N7.F19h): a garment limited to one channel offers that
+        # one alone, so a leaking channel cannot be switched on from here either.
+        for channel in range(1, n_channels + 1) if only is None else (only,):
             made = button("")
             made.setCheckable(True)
             made.setEnabled(False)

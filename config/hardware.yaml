@@ -51,6 +51,13 @@ garment:
   pattern_tick_interval_s: 0.005     # how often pattern events are delivered (SPEC.md 12.2).
                                      # Onset jitter is up to one tick, so this sits well under
                                      # the fastest pattern's 75 ms row interval.
+  # PILOTING ONLY (docs/LOG.md N7.F19h). null -- the default, and the study's setting -- is
+  # every channel, and changes nothing. A channel number limits a pilot rig (the mock or the
+  # prototype; refused on the study garment) to that one channel, for a sleeve whose other
+  # channels leak: a command to any other channel is refused, the touch calibration runs on it
+  # and skips channel matching, the hardware page offers it alone, and a session is refused a
+  # pattern folder that drives any other (use config/patterns/pilot_channel1/).
+  pilot_only_channel: null
 
 prototype_command_file:
   # What the current prototype's Arduino sketch accepts (SPEC.md 12.4), read from

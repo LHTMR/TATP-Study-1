@@ -1,0 +1,7 @@
+# PILOTING ONLY (docs/LOG.md N7.F19h): channel 1's column of
+# config/patterns/examples/static_sham, for a pilot with garment.pilot_only_channel: 1.
+# Channel 1 held on for as long as the pattern is active.
+name: static_sham
+row_interval_ms: 500.0
+channel_ids: [1]
+loop: true

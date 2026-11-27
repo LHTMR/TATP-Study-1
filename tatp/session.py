@@ -36,7 +36,7 @@ from tatp.devices import (
     configured,
 )
 from tatp.garment.arduino_mosfet import ArduinoMosfetGarment
-from tatp.garment.base import LINK_LOST, GarmentController, Limits
+from tatp.garment.base import LINK_LOST, GarmentController, Limits, pilot_only_channel
 from tatp.garment.mock import MockGarment
 from tatp.garment.patterns import load_folder
 from tatp.remote_keys import ANY_KEYBOARD, raw_input_available
@@ -247,6 +247,20 @@ class Session:
 
         self.pattern_folder = pattern_folder
         self.patterns = load_folder(pattern_folder)
+        # PILOTING ONLY (docs/LOG.md N7.F19h). A pilot limited to one channel is refused a
+        # pattern folder that drives any other here, before a file is written, rather than at
+        # the folder's first touch, part-way into the session.
+        only = pilot_only_channel(config.hardware)
+        if only is not None:
+            strays = sorted(name for name, pattern in self.patterns.items()
+                            if set(pattern.channel_ids) - {only})
+            if strays:
+                raise SessionError(
+                    f"hardware.yaml limits the garment to channel {only} "
+                    f"(garment.pilot_only_channel), but {pattern_folder} has patterns that "
+                    f"drive other channels: {', '.join(strays)}. Use a pilot pattern folder, "
+                    f"such as config/patterns/pilot_channel1."
+                )
 
         self.schedule = sched.generate(config.schedule)
 

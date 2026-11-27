@@ -41,6 +41,7 @@ from dataclasses import dataclass
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from tatp import touchcal_maths as maths
+from tatp.garment.base import pilot_only_channel
 from tatp.procedure import NO_RERUNS_LEFT, Procedure
 from tatp.responder import Action
 from tatp.resume import RECALIBRATION_EVENT, RESUME_CHOICE, ResumeState
@@ -188,6 +189,18 @@ def start_pressure_kpa(plan: AdjustmentPlan, start_offset_fraction: float) -> fl
     return min(max(start, plan.range_min_kpa), plan.range_max_kpa)
 
 
+def reference_channel(config) -> int:
+    """The channel steps 1, 2 and 5 and the touch ratings use.
+
+    `touch_calibration.reference_channel`, or, on a pilot rig limited to one channel
+    (`garment.pilot_only_channel`, PILOTING ONLY, docs/LOG.md N7.F19h), that channel, the only
+    one there is."""
+    only = pilot_only_channel(config.hardware)
+    if only is not None:
+        return int(only)
+    return int(config.study1["touch_calibration"]["reference_channel"])
+
+
 def anchor_plans(config, run_index: int = 1) -> tuple[AdjustmentPlan, ...]:
     """Protocol B step 1: bracket the range on the reference channel (SPEC.md 9).
 
@@ -214,7 +227,7 @@ def anchor_plans(config, run_index: int = 1) -> tuple[AdjustmentPlan, ...]:
             plans.append(
                 AdjustmentPlan(
                     stage=ANCHOR_STAGE,
-                    channel=int(touch["reference_channel"]),
+                    channel=reference_channel(config),
                     target_key=target_key,
                     adjustment_index=index + 1,
                     start_direction=directions[index % len(directions)],
@@ -1283,7 +1296,9 @@ class TouchCalibration(Procedure):
                 f"than the slowest ramp, the ceiling at the rate limit plus a tick "
                 f"({slowest_s:.2f} s)"
             )
-        self.reference = int(self.touch["reference_channel"])
+        self.reference = reference_channel(config)
+        # Empty on a pilot rig limited to one channel (docs/LOG.md N7.F19h): steps 3 and 4 are
+        # then skipped (`_match_all`, `_equalise_all`).
         self.others = tuple(c for c in garment.channels() if c != self.reference)
         assert self.reference in garment.channels(), (
             f"touch_calibration.reference_channel {self.reference} is not a channel of "
@@ -1886,6 +1901,11 @@ class TouchCalibration(Procedure):
 
     def _match_all(self, then: Callable[[], None]) -> None:
         self.step_name = STEP_MATCH
+        if not self.others:
+            # PILOTING ONLY (docs/LOG.md N7.F19h): a garment limited to its reference channel
+            # has no channel to match, so step 3 and its introduction are skipped.
+            then()
+            return
         self._introduce(
             INTRO_MATCH, lambda: self._match_each(list(self.others), then)
         )
@@ -2018,6 +2038,11 @@ class TouchCalibration(Procedure):
 
     def _equalise_all(self) -> None:
         self.step_name = STEP_COMPARE
+        if not self.others:
+            # PILOTING ONLY (docs/LOG.md N7.F19h): nothing to compare with the reference, so
+            # step 4 and its introduction are skipped too.
+            self._after_equalisation()
+            return
         self._introduce(
             INTRO_COMPARE,
             lambda: self._equalise(list(self.others), self._after_equalisation),

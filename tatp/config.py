@@ -524,6 +524,21 @@ def load(
             "null, for no limit, or a whole number from 0"
         )
 
+    # PILOTING ONLY (docs/LOG.md N7.F19h). Null is a value here, every channel, which the
+    # schema refuses as a placeholder, so it is checked here. That it names one of the
+    # garment's channels, on a pilot rig, the garment checks (`GarmentController`).
+    garment = loaded["hardware.yaml"]["garment"]
+    if "pilot_only_channel" not in garment:
+        raise ConfigError(
+            "hardware.yaml: required key 'garment.pilot_only_channel' is missing"
+        )
+    only = garment["pilot_only_channel"]
+    if only is not None and (isinstance(only, bool) or not isinstance(only, int) or only < 1):
+        raise ConfigError(
+            f"hardware.yaml: 'garment.pilot_only_channel' is {only!r}; it must be null, for "
+            "every channel, or a channel number from 1"
+        )
+
     config = Config(
         study1=loaded["study1.yaml"],
         hardware=loaded["hardware.yaml"],

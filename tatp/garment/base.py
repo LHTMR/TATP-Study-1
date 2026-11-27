@@ -34,6 +34,15 @@ class GarmentError(Exception):
     """The garment cannot do what was asked. Not caught: a silent stimulus failure is worse."""
 
 
+def pilot_only_channel(hardware: dict | None) -> int | None:
+    """`garment.pilot_only_channel`: PILOTING ONLY (docs/LOG.md N7.F19h). The one channel a
+    pilot rig is limited to, or None -- the default, and always the study's -- for every
+    channel. A garment built without `hardware.yaml` (a screenshot's mock) is never limited."""
+    if hardware is None:
+        return None
+    return hardware["garment"]["pilot_only_channel"]
+
+
 @dataclass(frozen=True)
 class Limits:
     """The software safety envelope. SPEC.md 13."""
@@ -90,6 +99,18 @@ class GarmentController(ABC):
         self.clock = clock
         # `hardware.yaml`, for a driver that needs its port and wiring. The mock needs neither.
         self.hardware = hardware
+        self._only_channel = pilot_only_channel(hardware)
+        # Stage boundary (CLAUDE.md): the limit is for piloting a sleeve whose other channels
+        # leak (docs/LOG.md N7.F19h), never for the study garment, and it names one of this
+        # garment's own channels.
+        assert self._only_channel is None or self.pilot_rig, (
+            f"hardware.yaml: garment.pilot_only_channel is for piloting on the mock or the "
+            f"prototype only, not {self.driver_name}"
+        )
+        assert self._only_channel is None or 1 <= self._only_channel <= self.n_channels, (
+            f"hardware.yaml: garment.pilot_only_channel {self._only_channel} is not one of "
+            f"{self.driver_name}'s channels 1-{self.n_channels}"
+        )
         # The session supplies this to write the `garment` table. The driver does not know the
         # phase or the block, so it reports what it did and the session adds the context.
         self.on_command = on_command
@@ -150,7 +171,14 @@ class GarmentController(ABC):
             self._record("disconnect")
 
     def channels(self) -> tuple[int, ...]:
-        """Channel ids, 1-based. Pattern files address channels by these ids."""
+        """Channel ids, 1-based. Pattern files address channels by these ids.
+
+        On a pilot rig limited to one channel (`garment.pilot_only_channel`, PILOTING ONLY,
+        docs/LOG.md N7.F19h), that channel alone. Every command checks its channel against
+        this (`_require_channel`) and a pattern is refused any other (`play_pattern`), so no
+        other channel is ever switched on."""
+        if self._only_channel is not None:
+            return (self._only_channel,)
         return tuple(range(1, self.n_channels + 1))
 
     # -- pressure ----------------------------------------------------------------------

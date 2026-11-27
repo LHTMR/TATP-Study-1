@@ -1,0 +1,8 @@
+# PILOTING ONLY (docs/LOG.md N7.F19h): channel 1's column of
+# config/patterns/examples/sweep_01cms, for a pilot with garment.pilot_only_channel: 1. One
+# channel cannot move along the arm, so this is channel 1 pulsing at that pattern's rhythm:
+# on 3.0 s, off 6.0 s.
+name: sweep_01cms
+row_interval_ms: 1500.0
+channel_ids: [1]
+loop: true

@@ -325,7 +325,8 @@ class SessionRunner(Procedure):
         self.due_lead_s = float(validation["due_alert_lead_s"])
         self.overdue_margin_s = float(validation["overdue_alert_margin_s"])
         self.pinprick = config.study1["pinprick"]
-        self.reference_channel = int(config.study1["touch_calibration"]["reference_channel"])
+        # Channel 1 alone on a pilot rig limited to it (docs/LOG.md N7.F19h).
+        self.reference_channel = touchcal.reference_channel(config)
 
         self.ledger = MappingLedger(self.session, self.experimenter, self)
         self.caps: dict[object, IntolerableCap] = {}
