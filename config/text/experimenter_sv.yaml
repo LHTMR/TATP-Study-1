@@ -184,10 +184,12 @@ instructions:
   capsaicin_apply: Ta bort termoden. Applicera 0,075 % capsaicin på den primära zonen och tryck sedan på {controls[proceed]}.
   # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. Medan capsaicinet sitter på.
   capsaicin_on: Capsaicinet sitter på. Ta bort det när nedräkningen är slut.
-  # DRAFT (LOG N7.F11b10): written by the build, not ethics-sourced
+  # DRAFT (LOG N7.F11b10, N7.F19o): written by the build, not ethics-sourced. Som vid
+  # sensitiseringen (N7.F19a): `say.heat_again` före placeringen, `say.heat_starting` före start.
   thermode_rekindle: >-
-    Återuppvärmning: plaggets beröring är avstängd. Placera termoden på den primära zonen och
-    tryck på {controls[proceed]} när den börjar värma.
+    Återuppvärmning: plaggets beröring är avstängd. Säg till deltagaren "{say[heat_again]}"
+    Placera termoden på den primära zonen. Säg "{say[heat_starting]}" Starta värmen på
+    termoden och tryck på {controls[proceed]} direkt efteråt.
   # DRAFT (LOG N7.F11b10): written by the build, not ethics-sourced. Medan återuppvärmningens
   # värme är på; nedräkningen ovan räknar till dess slut.
   rekindle_heating: Återuppvärmningen pågår. Ta bort termoden när nedräkningen är slut.
@@ -391,6 +393,9 @@ say:
   heat: Nu kommer du att känna värme på handen.
   # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Precis innan värmen startar.
   heat_starting: Nu börjar värmen.
+  # DRAFT (LOG N7.F19o): written by the build, not ethics-sourced. Innan termoden placeras vid
+  # återuppvärmningen.
+  heat_again: Nu kommer du att känna värme på handen igen.
   # DRAFT (LOG N7.F11b4): written by the build, not ethics-sourced
   earplugs: Du ställer in bruset igen från början, på samma sätt.
   # DRAFT (LOG N7.F11b3): written by the build, not ethics-sourced

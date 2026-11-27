@@ -180,10 +180,12 @@ instructions:
   capsaicin_apply: Remove the thermode. Apply 0.075 % capsaicin to the primary zone, then press {controls[proceed]}.
   # DRAFT (LOG N7.F11b9): written by the build, not ethics-sourced. While the capsaicin is on.
   capsaicin_on: Capsaicin on. Remove it when the countdown ends.
-  # DRAFT (LOG N7.F11b10): written by the build, not ethics-sourced
+  # DRAFT (LOG N7.F11b10, N7.F19o): written by the build, not ethics-sourced. As at the
+  # sensitisation (N7.F19a): `say.heat_again` before placing, `say.heat_starting` before starting.
   thermode_rekindle: >-
-    Rekindle: the garment's touch is off. Place the thermode on the primary zone and press
-    {controls[proceed]} as it starts heating.
+    Rekindle: the garment's touch is off. Tell the participant "{say[heat_again]}" Place the
+    thermode on the primary zone. Say "{say[heat_starting]}" Start the heat on the thermode,
+    and press {controls[proceed]} immediately after.
   # DRAFT (LOG N7.F11b10): written by the build, not ethics-sourced. While the rekindle heat is
   # on; the countdown above counts to its end.
   rekindle_heating: Rekindle heat on. Remove the thermode when the countdown ends.
@@ -388,6 +390,9 @@ say:
   heat: You will now feel heat on your hand.
   # DRAFT (LOG N7.F19a): written by the build, not ethics-sourced. Just before the heat starts.
   heat_starting: The heat is starting now.
+  # DRAFT (LOG N7.F19o): written by the build, not ethics-sourced. Before the thermode is placed
+  # for the rekindle.
+  heat_again: You will now feel heat on your hand again.
   # DRAFT (LOG N7.F11b4): written by the build, not ethics-sourced
   earplugs: You will set the noise again from the start, the same way.
   # DRAFT (LOG N7.F11b3): written by the build, not ethics-sourced
