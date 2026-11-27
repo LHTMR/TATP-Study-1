@@ -186,9 +186,9 @@ screens:
     Nu kommer du att känna två beröringar efter varandra. Välj den som känns starkast.
 
     Tryck på ▶ för att börja.
-  # DRAFT (LOG N7.F11c1): written by the build, not ethics-sourced
+  # DRAFT (LOG N7.F11c1, N7.F19m): written by the build, not ethics-sourced
   intro_pleasant: |-
-    Nu rör sig beröringen längs armen.
+    Nu kommer du att känna beröringar längs armen.
     Ställ in den så att den känns så behaglig som möjligt.
 
     Tryck på ▶ för att börja.
@@ -218,7 +218,8 @@ participant_controls:
     confirm: Tryck på ▶ när det känns rätt.
   preference:
     # SPEC.md 9 steg 6, valet av föredragen beröring.
-    intro: Du får känna några olika sorters beröring.
+    # DRAFT (LOG N7.F19m): written by the build, not ethics-sourced
+    intro: Nu kommer du att känna några olika sorters beröring.
     left: Föregående
     right: Nästa
     confirm: Tryck på ▶ för att välja den du tycker bäst om.
