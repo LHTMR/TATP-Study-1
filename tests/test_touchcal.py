@@ -237,16 +237,16 @@ def test_step_1_runs_as_its_instruction_tells_the_experimenter(loaded, language)
     assert [p.target_key for p in plans] == ["just_noticeable", "just_uncomfortable"]
     assert all(touchcal.start_pressure_kpa(p, fraction) == 0.0 for p in plans)
     # The wording names each anchor as the participant text does, in the instruction for it
-    # (`terms.anchor_targets`, review of N7.F16).
+    # (`terms.anchor_targets`, review of N7.F16): as the participant's own prompt for it says,
+    # since the 90 % anchor is no longer labelled on the scale (LOG N7.F19k).
     text = cfg.load(language, language)
     bracket = text.experimenter_text["instructions"]["touchcal_bracket"]
     assert "{target}" in bracket
     targets = text.experimenter_text["terms"]["anchor_targets"]
-    anchors = text.participant_text["vas"]["intensity"]["anchors"]
-    labels = {anchor["pct"]: anchor["label"] for anchor in anchors}
+    prompts = text.participant_text["adjust_targets"]
     for plan in plans:
-        label = labels[plan.anchor_percent]
-        assert label == targets[plan.target_key], f"{label!r} is not how {language} names it"
+        name = targets[plan.target_key]
+        assert name in prompts[plan.target_key], f"{name!r} is not how {language} names it"
 
 
 # -- one adjustment end to end ------------------------------------------------------------

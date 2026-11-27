@@ -31,7 +31,8 @@ vas:
     anchors:
       - {pct: 0.0, label: no sensation at all}
       - {pct: 10.0, label: just noticeable}
-      - {pct: 90.0, label: just uncomfortable}
+      # DRAFT (LOG N7.F19k): written by the build, not ethics-sourced. No label at 90 % ("just
+      # uncomfortable" removed), a deviation from Bilaga 1.
       - {pct: 100.0, label: very intense}
   pleasantness:
     question: How pleasant is the current touch from the garment?
@@ -297,9 +298,10 @@ audio_setup:
 
 adjust_targets:
   # The target for each method-of-adjustment step (SPEC.md 9), shown above the `screens.adjust`
-  # frame. Every target is a labelled anchor of the scale in question -- the participant is
-  # asked for a sensation the scale names, never for a position on a line. That is why the
-  # intensity anchors are 10 % and 90 %: P30 and P80 are interpolated, not adjusted to.
+  # frame. The participant is asked for a named sensation, never for a position on a line,
+  # and the calibration places it at 10 % or 90 % of the intensity scale: P30 and P80 are
+  # interpolated, not adjusted to. Since LOG N7.F19k "just uncomfortable" (90 %) is no longer
+  # labelled on the scale; "just noticeable" (10 %) still is.
   just_noticeable: Set the touch so that it is just noticeable.
   just_uncomfortable: Set the touch so that it is just uncomfortable.
   match: Set the second touch so that it feels as strong as the first.

@@ -30,7 +30,8 @@ vas:
       # DRAFT (LOG N7.F19g): written by the build, not ethics-sourced. The 0 % label only.
       - {pct: 0.0, label: inte märkbar}
       - {pct: 10.0, label: precis märkbar}
-      - {pct: 90.0, label: precis obehaglig}
+      # DRAFT (LOG N7.F19k): written by the build, not ethics-sourced. Ingen etikett vid 90 %
+      # ("precis obehaglig" borttagen), en avvikelse från Bilaga 1.
       - {pct: 100.0, label: mycket intensiv}
   pleasantness:
     # Symmetrisk skala, en avvikelse från Bilaga 1 3.9.1 som anger "unpleasant" till
@@ -287,10 +288,11 @@ audio_setup:
     Tryck på ▶ för att fortsätta.
 
 adjust_targets:
-  # Målet för varje justeringssteg (SPEC.md 9), visas ovanför ramen i `screens.adjust`. Varje mål
-  # är ett etiketterat ankare på respektive skala -- deltagaren ombeds ställa in en förnimmelse
-  # som skalan namnger, aldrig en position på en linje. Därför är intensitetsankarna 10 % och
-  # 90 %: P30 och P80 interpoleras och justeras inte fram.
+  # Målet för varje justeringssteg (SPEC.md 9), visas ovanför ramen i `screens.adjust`.
+  # Deltagaren ombeds ställa in en namngiven förnimmelse, aldrig en position på en linje, och
+  # kalibreringen placerar den vid 10 % eller 90 % av intensitetsskalan: P30 och P80
+  # interpoleras och justeras inte fram. Sedan LOG N7.F19k är "precis obehaglig" (90 %) inte
+  # längre utsatt på skalan; "precis märkbar" (10 %) är det fortfarande.
   just_noticeable: Ställ in beröringen så att den är precis märkbar.
   just_uncomfortable: Ställ in beröringen så att den är precis obehaglig.
   # DRAFT (LOG N7.F19f): written by the build, not ethics-sourced

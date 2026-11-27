@@ -178,9 +178,10 @@ mapping:
 touch_calibration:
   # Protocol B, scheme B of the comparison document (SPEC.md 9, comparison doc 7).
   reference_channel: 3               # middle channel; minimises max distance along the arm
-  anchors_pct: [10.0, 90.0]          # the two LABELLED points on the intensity scale, "just
-                                     # noticeable" and "just uncomfortable". A participant is
-                                     # asked for a sensation the scale names, never for a
+  anchors_pct: [10.0, 90.0]          # where "just noticeable" and "just uncomfortable" sit on
+                                     # the intensity scale; only 10 % is labelled on it since
+                                     # docs/LOG.md N7.F19k (a deviation from Bilaga 1). A
+                                     # participant is asked for a named sensation, never for a
                                      # position on a line. These adjustments set the sampling
                                      # bracket for the estimation run (SPEC.md 9 step 1).
   anchor_prompt_keys: [just_noticeable, just_uncomfortable]

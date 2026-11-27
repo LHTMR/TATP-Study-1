@@ -461,9 +461,12 @@ def test_step_1_asks_for_the_anchors_in_the_order_its_introduction_names_them(lo
     keys = list(dict.fromkeys(plan.target_key for plan in plans))
     assert keys == ["just_noticeable", "just_uncomfortable"]
     for language in ("sv", "en"):
-        text = cfg.load(language, language).participant_text
-        intro = text["screens"]["intro_bracket"]
-        names = [text["vas"]["intensity"]["anchors"][i]["label"] for i in (1, 2)]
+        loaded_language = cfg.load(language, language)
+        intro = loaded_language.participant_text["screens"]["intro_bracket"]
+        # Named as the experimenter's text names them: the 90 % anchor is no longer on the
+        # scale to read the name from (LOG N7.F19k).
+        targets = loaded_language.experimenter_text["terms"]["anchor_targets"]
+        names = [targets[key] for key in keys]
         assert 0 <= intro.index(names[0]) < intro.index(names[1]), language
 
 
