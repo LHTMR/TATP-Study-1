@@ -893,7 +893,7 @@ class ParticipantWindow(QWidget):
         """The VAS training for `scale` (SPEC.md 10.6): the scale as it is rated.
 
         While the experimenter explains the anchors and proportionality aloud, it is the scale
-        with `training_listen` below it, and no button but the emergency stop does anything.
+        with `training_listen` above its question, and no button but the emergency stop does anything.
         Once they have (`accepting`), it is a practice rating with `training.<scale>` in the
         same place, and ▶ with the marker shown emits `vas_training_confirmed` with the
         practice response -- never `confirmed`.

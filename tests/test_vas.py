@@ -40,6 +40,7 @@ from tatp.ui.vas import (
     INTRODUCTION_POINT_SIZE,
     LAYOUTS,
     LINE_WIDTH_PX,
+    LISTEN_Y_FRACTION,
     LINE_Y_FRACTION,
     MARKER_GAP_PX,
     MARKER_HEIGHT_PX,
@@ -48,6 +49,7 @@ from tatp.ui.vas import (
     QUESTION_POINT_SIZE,
     QUESTION_Y_FRACTION,
     SIDE_MARGIN_FRACTION,
+    STATEMENT_GAP_PX,
     STUDY_LAYOUT,
     TEXT_TO_SCALE_GAP_PX,
     TICK_RISE_PX,
@@ -646,8 +648,8 @@ def test_nothing_but_the_stop_works_while_the_experimenter_explains(widget, load
     widget.confirmed.connect(responses.append)
     widget.emergency_stop.connect(lambda: stops.append(1))
     _show_training(widget, loaded, "pain", accepting=False)
-    # Since the 15 Oct 2026 pilot review (LOG N7.F11c3) the one line below the scale says to
-    # listen, where it had said nothing.
+    # Since the 15 Oct 2026 pilot review (LOG N7.F11c3) the screen's one line says to listen,
+    # where it had said nothing; since N7.F19d it is above the question.
     assert widget.training == loaded.participant_text["training_listen"]
     for name in ("pagedown", "pageup", "f5"):
         _press(widget, name)
@@ -657,14 +659,31 @@ def test_nothing_but_the_stop_works_while_the_experimenter_explains(widget, load
     assert stops == [1]
 
 
-@pytest.mark.parametrize("accepting", (True, False))
 @pytest.mark.parametrize("scale", TRAINED_SCALES)
 @pytest.mark.parametrize("language", ("sv", "en"))
-def test_the_training_text_clears_the_scale_and_the_screen_edge(by_language, scale, language,
-                                                                accepting):
-    """The practice line, and the line asking the participant to listen (LOG N7.F11c3)."""
+def test_the_listen_line_is_at_the_top_above_the_question(by_language, scale, language):
+    """The line asking the participant to listen (LOG N7.F11c3) is the first thing on the
+    screen, above the question, and the question and scale stay where they are rated
+    (LOG N7.F19d)."""
     widget, config = by_language[language]
-    _show_training(widget, config, scale, accepting)
+    _show_training(widget, config, scale, accepting=False)
+    drawn = widget._draw_training(None)
+    assert drawn.top() == int(widget.height() * LISTEN_Y_FRACTION)
+    clearance = widget.listen_clearance()
+    assert clearance >= STATEMENT_GAP_PX, (
+        f"{language} {scale}: {clearance:.0f} px between the listen line and the question, "
+        f"where {STATEMENT_GAP_PX} px are required"
+    )
+    # The scale below it is drawn as it is rated (UI_PRINCIPLES.md 1.6).
+    assert widget.heading_clearance() >= TEXT_TO_SCALE_GAP_PX
+
+
+@pytest.mark.parametrize("scale", TRAINED_SCALES)
+@pytest.mark.parametrize("language", ("sv", "en"))
+def test_the_training_text_clears_the_scale_and_the_screen_edge(by_language, scale, language):
+    """The practice line."""
+    widget, config = by_language[language]
+    _show_training(widget, config, scale)
     below_labels, above_edge = widget.training_clearance()
     assert below_labels >= TEXT_TO_SCALE_GAP_PX, (
         f"{language} {scale}: {below_labels:.0f} px between the lowest anchor label and the "
@@ -940,13 +959,15 @@ def test_the_widget_renders_headless(widget):
 
 # Each (point size, box width as a fraction of the screen's width, box top as a fraction of its
 # height) a participant screen draws text with: the message and question text, the adjustment's
-# confirm sentence, a drawn button's label, an RSQ introduction, the training sentence.
+# confirm sentence, a drawn button's label, an RSQ introduction, the training sentence, the
+# training's listen line.
 PROSE_PLACES = (
     (MESSAGE_POINT_SIZE, 1 - 2 * SIDE_MARGIN_FRACTION, QUESTION_Y_FRACTION),
     (MESSAGE_POINT_SIZE, 1 - 2 * SIDE_MARGIN_FRACTION, ADJUST_CONFIRM_Y_FRACTION),
     (BUTTON_LABEL_POINT_SIZE, BUTTON_LABEL_WIDTH_FRACTION, BUTTON_Y_FRACTION),
     (INTRODUCTION_POINT_SIZE, 1 - 2 * SIDE_MARGIN_FRACTION, QUESTION_Y_FRACTION),
     (QUESTION_POINT_SIZE, 1 - 2 * SIDE_MARGIN_FRACTION, TRAINING_Y_FRACTION),
+    (QUESTION_POINT_SIZE, 1 - 2 * SIDE_MARGIN_FRACTION, LISTEN_Y_FRACTION),
 )
 # The lab window at 100 %, and the lab laptop's 1920 x 1080 panel at 150 %, whose fractional
 # metrics are where a layout that only approximates `drawText`'s rounding would show.

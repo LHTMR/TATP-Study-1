@@ -73,6 +73,11 @@ TEXT_TO_SCALE_GAP_PX = 24
 # (UI_PRINCIPLES.md 1.6). Set in the question size: it is the one thing on that screen to read.
 # `training_clearance` checks it clears the lowest anchor label and the bottom of the screen.
 TRAINING_Y_FRACTION = 0.64
+# While the experimenter explains, the line asking the participant to listen is the first thing
+# on the screen, top-aligned at this fraction above the question, so the question and the scale
+# stay exactly where they are rated (UI_PRINCIPLES.md 1.6, 5.5; LOG N7.F19d). Set in the
+# question size, as the practice line is. `listen_clearance` checks it clears the question.
+LISTEN_Y_FRACTION = 0.12
 ANCHOR_POINT_SIZE = 18
 ANCHOR_GAP_PX = 18
 ANCHOR_LABEL_GAP_PX = 16  # clear space required between two anchor labels sharing a row
@@ -428,7 +433,8 @@ class VasWidget(QWidget):
         self.question = ""
         self.statement = ""
         self.anchors: list[dict] = []
-        # The practice line below the scale while the training practises; empty otherwise.
+        # The training's line: the practice line below the scale while it practises, the line
+        # asking the participant to listen above the question while it explains; empty otherwise.
         self.training = ""
         # The training's two steps; both False on a rating.
         self.explaining = False
@@ -464,9 +470,9 @@ class VasWidget(QWidget):
 
     def show_explanation(self, scale: str, text: dict, listen: str) -> None:
         """The training's first step (SPEC.md 10.6): the scale as `show_scale` draws it,
-        uncued, while the experimenter explains it aloud, with `listen` where the practice line
-        will be, so the participant knows nothing is asked of them yet. Uncued, so no reaction
-        time runs and no press can reveal the marker."""
+        uncued, while the experimenter explains it aloud, with `listen` at the top of the screen
+        above the question, so the participant knows nothing is asked of them yet. Uncued, so
+        no reaction time runs and no press can reveal the marker."""
         self._set_scale(scale, text, listen)
         self.explaining = True
         self.state.reset()
@@ -735,13 +741,15 @@ class VasWidget(QWidget):
         return min(tops) - self._draw_heading(None, line_y)
 
     def _draw_training(self, painter: QPainter | None) -> QRect:
-        """Lay the training sentence out below the scale, and draw it if a painter is given.
+        """Lay the training sentence out -- above the question while the experimenter explains,
+        below the scale otherwise -- and draw it if a painter is given.
 
         Returns the rectangle it occupies. Measuring and drawing are one code path, as for
         `_draw_heading`.
         """
         margin = int(self.width() * SIDE_MARGIN_FRACTION)
-        top = int(self.height() * TRAINING_Y_FRACTION)
+        fraction = LISTEN_Y_FRACTION if self.explaining else TRAINING_Y_FRACTION
+        top = int(self.height() * fraction)
         box = QRect(margin, top, self.width() - 2 * margin, self.height() - top)
         font = QFont(self.font())
         font.setPointSize(QUESTION_POINT_SIZE)
@@ -764,6 +772,14 @@ class VasWidget(QWidget):
                 bottoms.append(baseline + metrics.descent())
         drawn = self._draw_training(None)
         return drawn.top() - max(bottoms), self.height() - drawn.bottom()
+
+    def listen_clearance(self) -> float:
+        """Pixels from the end of the listen line, while the experimenter explains, to the top
+        of the question below it. `tests/test_vas.py` holds it to STATEMENT_GAP_PX for every
+        trained scale in both languages at the lab window size, for the reason
+        `heading_clearance` gives."""
+        assert self.explaining, "the listen line is drawn only while the experimenter explains"
+        return self.height() * QUESTION_Y_FRACTION - self._draw_training(None).bottom()
 
     def paintEvent(self, event) -> None:  # noqa: N802 -- Qt's name
         painter = QPainter(self)
